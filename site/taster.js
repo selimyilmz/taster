@@ -102,18 +102,35 @@ const scrolly = $("scrolly"), stage = $("stage");
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ease = t => 1 - Math.pow(1 - t, 3);
+// After the window has risen, the stage widens to the full screen and the
+// window's text grows, so the tasting is readable.
+function grow(e) {
+  const vw = document.documentElement.clientWidth, base = stage.parentElement.clientWidth;
+  const narrow = vw <= 860, rx0 = narrow ? 12 : 56, edge = narrow ? 8 : 24;
+  // Half of the full-bleed growth: the picture widens a little, the window and its text more.
+  const k = .5, w0 = base - 2 * rx0, wFull = Math.min(vw - 2 * edge, w0 * 1.45);
+  const bxEnd = k * Math.max(0, (vw - base) / 2), w1 = w0 + k * (wFull - w0);
+  const rxEnd = (base + 2 * bxEnd - w1) / 2;
+  stage.style.setProperty("--ex", (k * e).toFixed(4));
+  stage.style.setProperty("--bx", (e * bxEnd).toFixed(1) + "px");
+  stage.style.setProperty("--rx", (rx0 + e * (rxEnd - rx0)).toFixed(1) + "px");
+  stage.style.setProperty("--wz", (1 + e * (Math.min(1.3, w1 / w0) - 1)).toFixed(4));
+}
 function frame(p) {
-  stage.style.setProperty("--ps", (1.1 - 0.1 * ease(seg(p, 0, .75))).toFixed(4));
-  stage.style.setProperty("--io", (1 - seg(p, .18, .4)).toFixed(3));
-  stage.style.setProperty("--iy", (-24 * seg(p, .18, .4)).toFixed(1) + "px");
-  stage.style.setProperty("--vo", ease(seg(p, .28, .7)).toFixed(3));
-  stage.style.setProperty("--ry", (100 * (1 - ease(seg(p, .3, .78)))).toFixed(2) + "%");
-  stage.style.setProperty("--ro", seg(p, .3, .45).toFixed(3));
-  if (p > .72 && run === 0) play(0);
+  const q = clamp(p / .62);
+  stage.style.setProperty("--ps", (1.1 - 0.1 * ease(seg(q, 0, .75))).toFixed(4));
+  stage.style.setProperty("--io", (1 - seg(q, .18, .4)).toFixed(3));
+  stage.style.setProperty("--iy", (-24 * seg(q, .18, .4)).toFixed(1) + "px");
+  stage.style.setProperty("--vo", ease(seg(q, .28, .7)).toFixed(3));
+  stage.style.setProperty("--ry", (100 * (1 - ease(seg(q, .3, .78)))).toFixed(2) + "%");
+  stage.style.setProperty("--ro", seg(q, .3, .45).toFixed(3));
+  grow(ease(seg(p, .52, .86)));
+  if (q > .72 && run === 0) play(0);
 }
 if (reduce) {
   document.documentElement.classList.add("static");
   frame(1);
+  addEventListener("resize", () => frame(1));
 } else {
   let ticking = false;
   const onScroll = () => {
