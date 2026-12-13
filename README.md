@@ -2,7 +2,7 @@
 
 The **Taster** investor site (formerly Tesseract) presents the trust workflow for AI agents and their components, alongside the controlled Linux execution prototype and its current validation scope. The design follows `docs/marka/taster/design.md` in the ajan-guvenligi repository.
 
-- **Live Site:** https://selimyilmz.github.io/tesseract/
+- **Live Site:** https://selimyilmz.github.io/taster/
 - **Walkthrough requests:** [Email the founder](mailto:selyilmaz26@ku.edu.tr?subject=Taster%20walkthrough).
 
 ## Local Preview
