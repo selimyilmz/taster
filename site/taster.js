@@ -240,6 +240,27 @@ addEventListener("keydown", e => {
   if (["ArrowUp", "PageUp", "Home"].includes(e.key)) dir = -1;
 });
 
+// A link glides at a calm pace: the browser's own smooth scroll crosses several screens in a blink.
+// Longer trips take longer, up to two seconds; wheel, touch or a key stops it at once.
+let glideId = 0;
+const glide = to => {
+  const from = scrollY, dist = to - from;
+  if (reduce || Math.abs(dist) < 2) { scrollTo({ top: to, behavior: "instant" }); return; }
+  const dur = Math.min(2000, 800 + Math.sqrt(Math.abs(dist)) * 11), t0 = performance.now(), id = ++glideId;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const stop = () => { glideId++; snapping = false; off(); };
+  const off = () => { removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", stop); };
+  addEventListener("wheel", stop, { passive: true }); addEventListener("touchstart", stop, { passive: true }); addEventListener("keydown", stop);
+  snapping = true;
+  const step = now => {
+    if (id !== glideId) return;
+    const t = Math.min(1, (now - t0) / dur);
+    scrollTo({ top: from + dist * ease(t), behavior: "instant" });
+    if (t < 1) requestAnimationFrame(step); else { snapping = false; off(); }
+  };
+  requestAnimationFrame(step);
+};
+
 // In-page links go to where a card starts, not to where a held card happens to sit.
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
   const t = document.getElementById(a.getAttribute("href").slice(1));
@@ -248,9 +269,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click
   e.preventDefault();
   const i = panels.indexOf(p), S = starts();
   const off = t === p ? 0 : t.getBoundingClientRect().top - p.getBoundingClientRect().top;
-  snapping = true;
-  scrollTo({ top: S[i] + off, behavior: reduce ? "auto" : "smooth" });
-  setTimeout(() => { snapping = false; }, 1200);
+  glide(S[i] + off);
   history.pushState(null, "", a.getAttribute("href"));
   if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
   t.focus({ preventScroll: true });

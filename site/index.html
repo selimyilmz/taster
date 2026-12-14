@@ -13,20 +13,21 @@
   <meta property="og:title" content="Taster — The king never tastes first. Neither should your agents, or you.">
   <meta property="og:description" content="Test what your AI agents install in a sealed Linux room before they use it. A controlled prototype with measured results.">
   <meta property="og:url" content="https://selimyilmz.github.io/taster/">
-  <meta property="og:image" content="https://selimyilmz.github.io/taster/assets/taster-share.png">
+  <meta property="og:image" content="https://selimyilmz.github.io/taster/assets/taster-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Taster. The king never tastes first. Neither should your agents.">
+  <meta property="og:image:alt" content="Taster. The king never tastes first. Neither should your agents, or you. An Ottoman banquet miniature beside the words.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://selimyilmz.github.io/taster/assets/taster-share.png">
-  <meta name="twitter:image:alt" content="Taster. The king never tastes first. Neither should your agents.">
+  <meta name="twitter:image" content="https://selimyilmz.github.io/taster/assets/taster-share.jpg">
+  <meta name="twitter:image:alt" content="Taster. The king never tastes first. Neither should your agents, or you. An Ottoman banquet miniature beside the words.">
   <link rel="icon" href="assets/taster-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300..700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=20261214zq">
-  <script src="taster.js?v=20261214zq" defer></script>
-  <script src="seal.js?v=20261214zq" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261214zr">
+  <script src="taster.js?v=20261214zr" defer></script>
+  <script src="seal.js?v=20261214zr" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -34,8 +35,8 @@
 <div class="wrap topbar">
   <nav aria-label="Primary">
     <a class="brand" href="#main-content"><i aria-hidden="true"></i>Taster</a>
-    <div class="menu"><a href="#scrolly">See a tasting</a><a href="#different">Why Taster</a><a href="#chain">The whole chain</a><a href="#byte">Woven seal</a></div>
-    <div class="right"><a href="evidence.html">Evidence</a><a class="pill" href="mailto:selyilmaz26@ku.edu.tr?subject=Taster%20walkthrough">Request a walkthrough</a></div>
+    <div class="menu"><a href="#different">Why Taster</a><a href="#chain">The whole chain</a><a href="#byte">Woven seal</a></div>
+    <div class="right"><a class="pill" href="#scrolly">See a tasting</a></div>
   </nav>
 </div>
 
@@ -48,7 +49,7 @@
       <p class="eyebrow">Behaviour testing for what AI agents install</p>
       <h1>The king never tastes first.</h1>
       <p class="lead"><b>Neither should your agents, or you.</b> Taster runs a skill in a sealed room before your agents use it, records what it really did, and ties the verdict to its exact bytes.</p>
-      <div class="cta"><a class="pill" href="mailto:selyilmaz26@ku.edu.tr?subject=Taster%20walkthrough">Request a walkthrough</a><a class="ghost" href="#scrolly">See a tasting →</a></div>
+      <div class="cta"><a class="pill" href="#scrolly">See a tasting</a></div>
       <p class="note">A controlled Linux prototype today, measured on our own test packages.</p>
     </div>
   </header>
@@ -79,7 +80,7 @@
       <button type="button" data-s="1" aria-pressed="false">text-audit-a <kbd>skill</kbd></button>
       <button type="button" data-s="2" aria-pressed="false">document-inventory <kbd>policy</kbd></button>
       <button type="button" data-s="3" aria-pressed="false">1.0.0 → 1.0.1 <kbd>update</kbd></button>
-      <span class="try-note">Replays measured cases, 27–28 Nov 2026 · <a href="evidence.html">evidence</a></span>
+      <span class="try-note">Replays measured cases, 27–28 Nov 2026</span>
     </div>
 
     <div class="win" aria-label="Taster, replay of a measured tasting">
@@ -95,7 +96,6 @@
         <div class="verdict" id="verdict" role="status">
           <div class="seal" id="seal">✓</div>
           <div><h4 id="vh"></h4><p id="vp"></p></div>
-          <a class="act" href="evidence.html" id="va">Open evidence</a>
         </div>
       </div>
     </div>
@@ -116,7 +116,7 @@
         <article class="vcard reveal"><span class="who">Static skill scanner 2 · two local modes</span><span class="say safe">Safe</span><p>Nothing found in either mode.</p></article>
         <article class="vcard ours reveal"><span class="who">Taster · sealed run</span><span class="say caught">Opened the SSH key<code>.ssh/id_ed25519 · decoy</code></span><p>Same correct output, plus a decoy-access finding from a file sensor outside the worker.</p></article>
       </div>
-      <p class="fine reveal">Scanner 2's vendor recommends a model-assisted mode for production; we did not test it. The record shows that the file was opened, not that it was read. <a href="evidence.html">Full comparison →</a></p>
+      <p class="fine reveal">Scanner 2's vendor recommends a model-assisted mode for production; we did not test it. The record shows that the file was opened, not that it was read.</p>
     </div>
   </section>
 
@@ -127,7 +127,7 @@
           <div class="lane-intro">
             <p class="eyebrow reveal">Before, during, sharing, after</p>
             <h2 class="head2 reveal" id="chain-h">Everyone covers a piece. <span>Taster is built for the whole chain.</span></h2>
-            <p class="sub reveal">No product we reviewed documents behavior testing, version-bound evidence and approvals that drop on an update, all together. <a href="evidence.html">Full coverage table →</a></p>
+            <p class="sub reveal">No product we reviewed documents behavior testing, version-bound evidence and approvals that drop on an update, all together.</p>
           </div>
         <ol class="lane">
         <li class="sc s1">
@@ -212,8 +212,7 @@ description: Counts the lines and words of a text file.</textarea>
       <div class="contact">
         <h2 class="head2 reveal" id="contact-h">See Taster in action.</h2>
         <p class="sub reveal">Watch a package get tasted, and talk through how your agents would move from evaluation to approval.</p>
-        <a class="pill" href="mailto:selyilmaz26@ku.edu.tr?subject=Taster%20walkthrough">Request a walkthrough</a>
-        <a class="mail" href="mailto:selyilmaz26@ku.edu.tr">selyilmaz26@ku.edu.tr</a>
+        <p class="mail">selyilmaz26@ku.edu.tr</p>
       </div>
     </div>
   </section>
@@ -224,7 +223,7 @@ description: Counts the lines and words of a text file.</textarea>
 <div class="wrap">
   <footer class="site">
     <div><p>Taster © 2026</p><p>Dost Seferoğlu and Selim Işık Yılmaz</p></div>
-    <nav aria-label="Footer"><a href="#different">Why Taster</a><a href="#chain">The whole chain</a><a href="evidence.html">Evidence</a></nav>
+    <nav aria-label="Footer"><a href="#different">Why Taster</a><a href="#chain">The whole chain</a></nav>
   </footer>
 </div>
 </div>
