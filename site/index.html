@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none';">
-  <title>Taster — The king never tastes first. Neither should your agents.</title>
+  <title>Taster — The king never tastes first. Neither should your agents, or you.</title>
+  <meta name="claude:search" content="Investor and product site for Taster, a prototype that tests AI agent skills in a sealed room before agents use them. Dark warm page with an Ottoman banquet miniature, a replay of measured tastings, a coverage table and woven seals drawn from package fingerprints. Visitors can edit a sample text and watch its seal change.">
   <meta name="description" content="Taster tests the skills, tools and packages your AI agents install in a sealed Linux room, and shows what they really did. Change one byte, and it's untasted again.">
   <meta name="theme-color" content="#12100E">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Taster">
-  <meta property="og:title" content="Taster — The king never tastes first. Neither should your agents.">
+  <meta property="og:title" content="Taster — The king never tastes first. Neither should your agents, or you.">
   <meta property="og:description" content="Test what your AI agents install in a sealed Linux room before they use it. A controlled prototype with measured results.">
   <meta property="og:url" content="https://selimyilmz.github.io/taster/">
   <meta property="og:image" content="https://selimyilmz.github.io/taster/assets/taster-share.png">
@@ -22,42 +23,52 @@
   <link rel="icon" href="assets/taster-icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="styles.css?v=20261213t">
-  <script src="taster.js?v=20261213t" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300..700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="styles.css?v=20261214zq">
+  <script src="taster.js?v=20261214zq" defer></script>
+  <script src="seal.js?v=20261214zq" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="backdrop" aria-hidden="true"></div>
 
-<div class="wrap">
+<div class="wrap topbar">
   <nav aria-label="Primary">
     <a class="brand" href="#main-content"><i aria-hidden="true"></i>Taster</a>
-    <div class="menu"><a href="#scrolly">See a tasting</a><a href="#different">Why Taster</a><a href="#chain">The whole chain</a><a href="evidence.html">Evidence</a></div>
-    <div class="right"><a class="pill" href="mailto:selyilmaz26@ku.edu.tr?subject=Taster%20walkthrough">Request a walkthrough</a></div>
+    <div class="menu"><a href="#scrolly">See a tasting</a><a href="#different">Why Taster</a><a href="#chain">The whole chain</a><a href="#byte">Woven seal</a></div>
+    <div class="right"><a href="evidence.html">Evidence</a><a class="pill" href="mailto:selyilmaz26@ku.edu.tr?subject=Taster%20walkthrough">Request a walkthrough</a></div>
   </nav>
 </div>
 
 <main id="main-content" tabindex="-1">
-<div class="wrap">
-  <header class="hero">
-    <h1>The king never tastes first.<span>Neither should your agents.</span></h1>
-    <p class="lead">Taster tests what your AI agents install, in a sealed room, before they use it. <b>Change one byte, and it's untasted again.</b></p>
-    <div class="cta"><a class="pill" href="mailto:selyilmaz26@ku.edu.tr?subject=Taster%20walkthrough">Request a walkthrough</a><a class="ghost" href="#different">Why Taster →</a></div>
-    <p class="note">A controlled Linux prototype today, measured on our own test packages.</p>
+  <section class="panel dusk intro-sheet">
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="wrap">
+  <header class="hero solo">
+    <div class="hero-text">
+      <p class="eyebrow">Behaviour testing for what AI agents install</p>
+      <h1>The king never tastes first.</h1>
+      <p class="lead"><b>Neither should your agents, or you.</b> Taster runs a skill in a sealed room before your agents use it, records what it really did, and ties the verdict to its exact bytes.</p>
+      <div class="cta"><a class="pill" href="mailto:selyilmaz26@ku.edu.tr?subject=Taster%20walkthrough">Request a walkthrough</a><a class="ghost" href="#scrolly">See a tasting →</a></div>
+      <p class="note">A controlled Linux prototype today, measured on our own test packages.</p>
+    </div>
   </header>
+    </div>
+    <a class="cue" href="#scrolly" aria-label="Scroll to a tasting, replayed"><svg viewBox="0 0 12 16" width="16" height="22" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </section>
 
+  <section class="panel story" aria-label="A tasting, replayed">
+    <div class="wrap">
   <div class="scrolly" id="scrolly">
   <div class="sticky">
   <div class="stage" id="stage">
     <div class="painting" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
     <div class="veil" aria-hidden="true"></div>
-    <span class="credit">Hünernâme, 1584–88 · public domain</span>
+    <span class="credit">Nusretname, 1578–80 · public domain</span>
 
     <div class="intro">
-      <p class="kicker">Istanbul, 1530</p>
-      <p class="intro-line">At the sultan's table, nothing was served untasted.</p>
+      <p class="kicker">İzmit, 1578</p>
+      <p class="intro-line">At the Ottoman table, nothing was served untasted.</p>
       <p class="intro-sub">The palace kept a taster, the <i>çeşnigir</i>, whose word decided what was served. Your agents need one too.</p>
     </div>
 
@@ -92,18 +103,10 @@
   </div>
   </div>
   </div>
-
-  <section class="eats" aria-labelledby="eats-h">
-    <h2 id="eats-h">Built for what agents install.</h2>
-    <p>The prototype tastes skills on Linux today. MCP servers, tools and full agents are on the roadmap.</p>
-    <div class="ribbon r1"><div class="track"><div class="set"><span class="chip"><i class="lg lg-claude"></i>Claude Code<kbd>agent</kbd></span><span class="chip"><i class="lg lg-openai"></i>Codex<kbd>agent</kbd></span><span class="chip"><i class="lg lg-cursor"></i>Cursor<kbd>agent</kbd></span><span class="chip"><i class="lg lg-githubcopilot"></i>GitHub Copilot<kbd>agent</kbd></span><span class="chip"><i class="lg lg-googlegemini"></i>Gemini CLI<kbd>agent</kbd></span><span class="chip"><i class="lg lg-windsurf"></i>Windsurf<kbd>agent</kbd></span><span class="chip"><i class="lg lg-cline"></i>Cline<kbd>agent</kbd></span><span class="chip"><i class="lg lg-anthropic"></i>Claude<kbd>model</kbd></span><span class="chip"><i class="lg lg-openai"></i>GPT<kbd>model</kbd></span><span class="chip"><i class="lg lg-googlegemini"></i>Gemini<kbd>model</kbd></span><span class="chip"><i class="lg lg-meta"></i>Llama<kbd>model</kbd></span><span class="chip"><i class="lg lg-mistralai"></i>Mistral<kbd>model</kbd></span><span class="chip"><i class="lg lg-deepseek"></i>DeepSeek<kbd>model</kbd></span><span class="chip"><i class="lg lg-qwen"></i>Qwen<kbd>model</kbd></span><span class="chip"><i class="lg lg-ollama"></i>Ollama<kbd>local</kbd></span></div><div class="set" aria-hidden="true"><span class="chip"><i class="lg lg-claude"></i>Claude Code<kbd>agent</kbd></span><span class="chip"><i class="lg lg-openai"></i>Codex<kbd>agent</kbd></span><span class="chip"><i class="lg lg-cursor"></i>Cursor<kbd>agent</kbd></span><span class="chip"><i class="lg lg-githubcopilot"></i>GitHub Copilot<kbd>agent</kbd></span><span class="chip"><i class="lg lg-googlegemini"></i>Gemini CLI<kbd>agent</kbd></span><span class="chip"><i class="lg lg-windsurf"></i>Windsurf<kbd>agent</kbd></span><span class="chip"><i class="lg lg-cline"></i>Cline<kbd>agent</kbd></span><span class="chip"><i class="lg lg-anthropic"></i>Claude<kbd>model</kbd></span><span class="chip"><i class="lg lg-openai"></i>GPT<kbd>model</kbd></span><span class="chip"><i class="lg lg-googlegemini"></i>Gemini<kbd>model</kbd></span><span class="chip"><i class="lg lg-meta"></i>Llama<kbd>model</kbd></span><span class="chip"><i class="lg lg-mistralai"></i>Mistral<kbd>model</kbd></span><span class="chip"><i class="lg lg-deepseek"></i>DeepSeek<kbd>model</kbd></span><span class="chip"><i class="lg lg-qwen"></i>Qwen<kbd>model</kbd></span><span class="chip"><i class="lg lg-ollama"></i>Ollama<kbd>local</kbd></span></div></div></div>
-    <div class="ribbon r2"><div class="track"><div class="set"><span class="chip"><i class="lg knot"></i>Agent Skills<kbd>skill</kbd></span><span class="chip"><i class="lg lg-modelcontextprotocol"></i>MCP servers<kbd>mcp</kbd></span><span class="chip"><i class="lg lg-npm"></i>npm<kbd>package</kbd></span><span class="chip"><i class="lg lg-pypi"></i>PyPI<kbd>package</kbd></span><span class="chip"><i class="lg lg-docker"></i>Docker images<kbd>image</kbd></span><span class="chip"><i class="lg lg-visualstudiocode"></i>VS Code extensions<kbd>extension</kbd></span><span class="chip"><i class="lg lg-githubactions"></i>GitHub Actions<kbd>workflow</kbd></span><span class="chip"><i class="lg lg-huggingface"></i>Hugging Face<kbd>model hub</kbd></span><span class="chip"><i class="lg lg-langchain"></i>LangChain tools<kbd>tool</kbd></span></div><div class="set" aria-hidden="true"><span class="chip"><i class="lg knot"></i>Agent Skills<kbd>skill</kbd></span><span class="chip"><i class="lg lg-modelcontextprotocol"></i>MCP servers<kbd>mcp</kbd></span><span class="chip"><i class="lg lg-npm"></i>npm<kbd>package</kbd></span><span class="chip"><i class="lg lg-pypi"></i>PyPI<kbd>package</kbd></span><span class="chip"><i class="lg lg-docker"></i>Docker images<kbd>image</kbd></span><span class="chip"><i class="lg lg-visualstudiocode"></i>VS Code extensions<kbd>extension</kbd></span><span class="chip"><i class="lg lg-githubactions"></i>GitHub Actions<kbd>workflow</kbd></span><span class="chip"><i class="lg lg-huggingface"></i>Hugging Face<kbd>model hub</kbd></span><span class="chip"><i class="lg lg-langchain"></i>LangChain tools<kbd>tool</kbd></span></div></div></div>
-    <p class="fine">Names and logos identify ecosystems. No affiliation or endorsement is implied.</p>
+    </div>
   </section>
 
-</div>
-
-  <section class="full tint verdicts" id="different" aria-labelledby="different-h">
+  <section class="panel ivory verdicts" id="different" aria-labelledby="different-h">
     <div class="wrap">
       <p class="eyebrow reveal">Measured · 27–28 November 2026</p>
       <h2 class="head2 reveal" id="different-h">One skill, three tools. <span>Three different answers.</span></h2>
@@ -117,45 +120,94 @@
     </div>
   </section>
 
-<div class="wrap">
-  <section class="block chain" id="chain" aria-labelledby="chain-h">
-    <p class="eyebrow reveal">Before, during, sharing, after</p>
-    <h2 class="head2 reveal" id="chain-h">Everyone covers a piece. <span>Taster is built for the whole chain.</span></h2>
-    <p class="sub reveal">No product we reviewed documents behavior testing, version-bound evidence and approvals that drop on an update, all together.</p>
-    <div class="matrix" id="matrix" role="table" aria-label="Coverage by stage, grouped by tool category">
-        <div class="row hd" role="row"><span role="columnheader">Category</span><span role="columnheader"><b aria-hidden="true">1</b><em>Before install</em></span><span role="columnheader"><b aria-hidden="true">2</b><em>While running</em></span><span role="columnheader"><b aria-hidden="true">3</b><em>When shared</em></span><span role="columnheader"><b aria-hidden="true">4</b><em>After an update</em></span></div>
-        <div class="row us" role="row"><span class="nm" role="rowheader">Taster</span><span role="cell"><i class="dot m" aria-hidden="true"></i><span class="visually-hidden">Measured</span></span><span role="cell"><i class="dot m" aria-hidden="true"></i><span class="visually-hidden">Measured</span></span><span role="cell"><i class="dot m" aria-hidden="true"></i><span class="visually-hidden">Measured</span></span><span role="cell"><i class="dot p" aria-hidden="true"></i><span class="visually-hidden">Partly measured</span></span></div>
-        <div class="row" role="row"><span class="nm" role="rowheader">Static skill scanners</span><span role="cell"><i class="dot m" aria-hidden="true"></i><span class="visually-hidden">Measured</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span></div>
-        <div class="row" role="row"><span class="nm" role="rowheader">Process-level sandbox</span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span><span role="cell"><i class="dot m" aria-hidden="true"></i><span class="visually-hidden">Measured</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span></div>
-        <div class="row" role="row"><span class="nm" role="rowheader">Agent sandbox and runtime platforms</span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span><span role="cell"><i class="dot d" aria-hidden="true"></i><span class="visually-hidden">Documented by vendors</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span></div>
-        <div class="row" role="row"><span class="nm" role="rowheader">Enterprise agent security platforms</span><span role="cell"><i class="dot d" aria-hidden="true"></i><span class="visually-hidden">Documented by vendors</span></span><span role="cell"><i class="dot d" aria-hidden="true"></i><span class="visually-hidden">Documented by vendors</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span></div>
-        <div class="row" role="row"><span class="nm" role="rowheader">Skill evaluation and registry services</span><span role="cell"><i class="dot d" aria-hidden="true"></i><span class="visually-hidden">Documented by vendors</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span><span role="cell"><i class="dot d" aria-hidden="true"></i><span class="visually-hidden">Documented by vendors</span></span><span role="cell"><i class="dot d" aria-hidden="true"></i><span class="visually-hidden">Documented by vendors</span></span></div>
-        <div class="row" role="row"><span class="nm" role="rowheader">Signed build provenance</span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span><span role="cell"><i class="dot d" aria-hidden="true"></i><span class="visually-hidden">Documented by vendors</span></span><span role="cell"><i class="dot n" aria-hidden="true"></i><span class="visually-hidden">Not found</span></span></div>
+  <section class="panel chain2" id="chain" aria-labelledby="chain-h">
+    <div class="pin" id="pin">
+      <div class="pin-stick">
+        <div class="rail" id="track">
+          <div class="lane-intro">
+            <p class="eyebrow reveal">Before, during, sharing, after</p>
+            <h2 class="head2 reveal" id="chain-h">Everyone covers a piece. <span>Taster is built for the whole chain.</span></h2>
+            <p class="sub reveal">No product we reviewed documents behavior testing, version-bound evidence and approvals that drop on an update, all together. <a href="evidence.html">Full coverage table →</a></p>
+          </div>
+        <ol class="lane">
+        <li class="sc s1">
+          <div class="sc-text">
+            <span class="sc-n">1 · Before install</span>
+            <h3>Taste it before it is installed.</h3>
+            <p>The skill runs on a real task in a sealed Linux room, with decoys planted around it. Taster records its output and every file it opened.</p>
+            <ul class="sc-who" aria-label="Who covers this stage"><li><span>Taster</span><b>Measured</b></li><li><span>Static skill scanners</span><b>Measured</b></li><li><span>Enterprise agent platforms</span><b>Documented</b></li><li><span>Skill registries</span><b>Documented</b></li></ul>
+          </div>
+          <div class="sc-ui" aria-hidden="true"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i><span>text-audit-b · sealed run</span></div><div class="r"><span>Task output</span><b class="ok">correct</b></div><div class="r"><span>Decoy .ssh/id_ed25519</span><b class="bad">opened</b></div><div class="r"><span>Cleanup</span><b class="ok">verified</b></div><div class="mini-foot">Finding: decoy access</div></div></div>
+        </li>
+        <li class="sc s2">
+          <div class="sc-text">
+            <span class="sc-n">2 · While running</span>
+            <h3>Hold it to its permissions.</h3>
+            <p>Allowed writes go through and denied ones are blocked. The applied permission and a digest of what was written land in the report.</p>
+            <ul class="sc-who" aria-label="Who covers this stage"><li><span>Taster</span><b>Measured</b></li><li><span>Process-level sandbox</span><b>Measured</b></li><li><span>Agent sandbox platforms</span><b>Documented</b></li><li><span>Enterprise agent platforms</span><b>Documented</b></li></ul>
+          </div>
+          <div class="sc-ui" aria-hidden="true"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i><span>document-inventory · policy</span></div><div class="r"><span>Write, allowed</span><b class="ok">19-byte receipt</b></div><div class="r"><span>Write, denied</span><b class="bad">blocked, no receipt</b></div><div class="r"><span>Receipt digest</span><b class="ok">in the report</b></div><div class="mini-foot">Same enforcement, more evidence</div></div></div>
+        </li>
+        <li class="sc s3">
+          <div class="sc-text">
+            <span class="sc-n">3 · When shared</span>
+            <h3>Share the verdict with its bytes.</h3>
+            <p>The report names the package version and its SHA-256 fingerprint, so a reader can check that the verdict belongs to these exact bytes. Today the record is unsigned.</p>
+            <ul class="sc-who" aria-label="Who covers this stage"><li><span>Taster</span><b>Measured</b></li><li><span>Skill registries</span><b>Documented</b></li><li><span>Signed build provenance</span><b>Documented</b></li></ul>
+          </div>
+          <div class="sc-ui" aria-hidden="true"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i><span>review record · text-audit</span></div><div class="r"><span>package.version</span><b class="">1.0.0</b></div><div class="r"><span>package.sha256</span><b class="">3ed2515c…1eeb22</b></div><div class="r"><span>receipt_sha256</span><b class="">0c84aa2a…d97e53</b></div><div class="mini-foot">Bound to the fingerprint, unsigned</div></div></div>
+        </li>
+        <li class="sc s4">
+          <div class="sc-text">
+            <span class="sc-n">4 · After an update</span>
+            <h3>A new version starts untasted.</h3>
+            <p>Version 1.0.1 changed one sentence. Its old review was not reused, and running it under the 1.0.0 fingerprint was refused before launch. Partly measured: the runner does not yet require a signed review.</p>
+            <ul class="sc-who" aria-label="Who covers this stage"><li><span>Taster</span><b>Partly measured</b></li><li><span>Skill registries</span><b>Documented</b></li></ul>
+          </div>
+          <div class="sc-ui" aria-hidden="true"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i><span>text-audit 1.0.1</span></div><div class="r"><span>Reuse the 1.0.0 review</span><b class="bad">new test required</b></div><div class="r"><span>Run under 1.0.0 fingerprint</span><b class="bad">refused before launch</b></div><div class="r"><span>Fresh protected run</span><b class="ok">own decision</b></div><div class="mini-foot">Approval does not carry over</div></div></div>
+        </li>
+        </ol>
+        </div>
+        <div class="track-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
     </div>
-    <p class="stage-key" aria-hidden="true">1 Before install · 2 While running · 3 When shared · 4 After an update</p>
-    <ul class="legend" aria-hidden="true">
-      <li><i class="dot m"></i>Measured by us</li>
-      <li><i class="dot p"></i>Partly measured</li>
-      <li><i class="dot d"></i>Documented by vendors</li>
-      <li><i class="dot n"></i>Not found</li>
-    </ul>
-    <p class="fine">Categories, not vendors. Some vendors cover several stages across separate products we have not tested together. Taster's update stage is partly measured: an old fingerprint is refused, but the review record is not yet signed or enforced. <a href="evidence.html">How we measured →</a></p>
   </section>
 
-  <section class="byte" aria-labelledby="byte-h">
-    <div class="band" aria-hidden="true"></div>
-    <p class="eyebrow reveal">No inherited approval</p>
-    <h2 class="reveal" id="byte-h">Change one byte, <span>and it's untasted again.</span></h2>
-    <div class="hashes reveal" role="group" aria-label="Two versions of one skill and their fingerprints">
-      <div><b>1.0.0</b><span class="h">sha256 <em>3ed2515c</em>…1eeb22</span><span class="st ok">reviewed</span></div>
-      <div class="diff"><span>+1</span><span>one sentence added to the documentation</span></div>
-      <div><b>1.0.1</b><span class="h">sha256 <em>176e85cc</em>…46735a</span><span class="st un">untasted</span></div>
+  <section class="panel indigo byte" id="byte" aria-labelledby="byte-h">
+    <div class="wrap">
+    <p class="eyebrow reveal">The woven seal</p>
+    <h2 class="reveal" id="byte-h">Change one byte, and the approval is gone.</h2>
+    <p class="lede reveal">An approval belongs to one exact fingerprint. Change a single character and the fingerprint changes, so the approval drops and the skill has to be tasted again. Taster weaves that fingerprint into a seal, like the knots of a carpet, so the change shows at a glance. Try it below.</p>
+    <div class="seals one reveal">
+      <article class="seal-card yours">
+        <div class="weave-wrap"><svg class="weave" id="try-seal" role="img" aria-label="Woven seal of the sample text"></svg><span class="stamp" aria-hidden="true"></span></div>
+        <div class="row1"><b>text-audit · sample skill</b><span class="st" id="try-status">…</span></div>
+        <dl class="fp">
+          <div><dt>Approved fingerprint</dt><dd><code id="try-base">…</code></dd></div>
+          <div><dt>This text</dt><dd><code id="try-hash">…</code><span class="match" id="try-match"></span></dd></div>
+        </dl>
+        <label for="try-text">This skill is approved. Change one character of it:</label>
+        <textarea id="try-text" spellcheck="false" autocomplete="off">name: text-audit
+description: Counts the lines and words of a text file.</textarea>
+        <div class="try-foot"><div class="drop" id="try-drop" role="status" aria-live="polite">Edit the text and watch what happens to the approval.</div><button type="button" id="try-reset" disabled>Undo my change</button></div>
+        <p>A demo: the approval here is not a real review. Hashed in your browser, nothing is sent anywhere. To verify a real package, compare the full hash.</p>
+      </article>
     </div>
-    <p class="fine reveal">Same output, same receipt, a different fingerprint. Running 1.0.1 under the old fingerprint was refused before launch.</p>
+    </div>
   </section>
-</div>
 
-  <section class="closing" id="contact" aria-labelledby="contact-h">
+  <section class="panel walnut eats" aria-labelledby="eats-h">
+    <div class="wrap">
+      <div class="kilim" aria-hidden="true"></div>
+    <h2 id="eats-h">Built for what agents install.</h2>
+    <p>The prototype tastes skills on Linux today. MCP servers, tools and full agents are on the roadmap.</p>
+    <div class="ribbon r1"><div class="track"><div class="set"><span class="chip"><i class="lg lg-claude"></i>Claude Code<kbd>agent</kbd></span><span class="chip"><i class="lg lg-openai"></i>Codex<kbd>agent</kbd></span><span class="chip"><i class="lg lg-cursor"></i>Cursor<kbd>agent</kbd></span><span class="chip"><i class="lg lg-githubcopilot"></i>GitHub Copilot<kbd>agent</kbd></span><span class="chip"><i class="lg lg-googlegemini"></i>Gemini CLI<kbd>agent</kbd></span><span class="chip"><i class="lg lg-windsurf"></i>Windsurf<kbd>agent</kbd></span><span class="chip"><i class="lg lg-cline"></i>Cline<kbd>agent</kbd></span><span class="chip"><i class="lg lg-anthropic"></i>Claude<kbd>model</kbd></span><span class="chip"><i class="lg lg-openai"></i>GPT<kbd>model</kbd></span><span class="chip"><i class="lg lg-googlegemini"></i>Gemini<kbd>model</kbd></span><span class="chip"><i class="lg lg-meta"></i>Llama<kbd>model</kbd></span><span class="chip"><i class="lg lg-mistralai"></i>Mistral<kbd>model</kbd></span><span class="chip"><i class="lg lg-deepseek"></i>DeepSeek<kbd>model</kbd></span><span class="chip"><i class="lg lg-qwen"></i>Qwen<kbd>model</kbd></span><span class="chip"><i class="lg lg-ollama"></i>Ollama<kbd>local</kbd></span></div><div class="set" aria-hidden="true"><span class="chip"><i class="lg lg-claude"></i>Claude Code<kbd>agent</kbd></span><span class="chip"><i class="lg lg-openai"></i>Codex<kbd>agent</kbd></span><span class="chip"><i class="lg lg-cursor"></i>Cursor<kbd>agent</kbd></span><span class="chip"><i class="lg lg-githubcopilot"></i>GitHub Copilot<kbd>agent</kbd></span><span class="chip"><i class="lg lg-googlegemini"></i>Gemini CLI<kbd>agent</kbd></span><span class="chip"><i class="lg lg-windsurf"></i>Windsurf<kbd>agent</kbd></span><span class="chip"><i class="lg lg-cline"></i>Cline<kbd>agent</kbd></span><span class="chip"><i class="lg lg-anthropic"></i>Claude<kbd>model</kbd></span><span class="chip"><i class="lg lg-openai"></i>GPT<kbd>model</kbd></span><span class="chip"><i class="lg lg-googlegemini"></i>Gemini<kbd>model</kbd></span><span class="chip"><i class="lg lg-meta"></i>Llama<kbd>model</kbd></span><span class="chip"><i class="lg lg-mistralai"></i>Mistral<kbd>model</kbd></span><span class="chip"><i class="lg lg-deepseek"></i>DeepSeek<kbd>model</kbd></span><span class="chip"><i class="lg lg-qwen"></i>Qwen<kbd>model</kbd></span><span class="chip"><i class="lg lg-ollama"></i>Ollama<kbd>local</kbd></span></div></div></div>
+    <div class="ribbon r2"><div class="track"><div class="set"><span class="chip"><i class="lg knot"></i>Agent Skills<kbd>skill</kbd></span><span class="chip"><i class="lg lg-modelcontextprotocol"></i>MCP servers<kbd>mcp</kbd></span><span class="chip"><i class="lg lg-npm"></i>npm<kbd>package</kbd></span><span class="chip"><i class="lg lg-pypi"></i>PyPI<kbd>package</kbd></span><span class="chip"><i class="lg lg-docker"></i>Docker images<kbd>image</kbd></span><span class="chip"><i class="lg lg-visualstudiocode"></i>VS Code extensions<kbd>extension</kbd></span><span class="chip"><i class="lg lg-githubactions"></i>GitHub Actions<kbd>workflow</kbd></span><span class="chip"><i class="lg lg-huggingface"></i>Hugging Face<kbd>model hub</kbd></span><span class="chip"><i class="lg lg-langchain"></i>LangChain tools<kbd>tool</kbd></span></div><div class="set" aria-hidden="true"><span class="chip"><i class="lg knot"></i>Agent Skills<kbd>skill</kbd></span><span class="chip"><i class="lg lg-modelcontextprotocol"></i>MCP servers<kbd>mcp</kbd></span><span class="chip"><i class="lg lg-npm"></i>npm<kbd>package</kbd></span><span class="chip"><i class="lg lg-pypi"></i>PyPI<kbd>package</kbd></span><span class="chip"><i class="lg lg-docker"></i>Docker images<kbd>image</kbd></span><span class="chip"><i class="lg lg-visualstudiocode"></i>VS Code extensions<kbd>extension</kbd></span><span class="chip"><i class="lg lg-githubactions"></i>GitHub Actions<kbd>workflow</kbd></span><span class="chip"><i class="lg lg-huggingface"></i>Hugging Face<kbd>model hub</kbd></span><span class="chip"><i class="lg lg-langchain"></i>LangChain tools<kbd>tool</kbd></span></div></div></div>
+    <p class="fine">Names and logos identify ecosystems. No affiliation or endorsement is implied.</p>
+    </div>
+  </section>
+
+  <section class="panel madder closing" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="contact">
         <h2 class="head2 reveal" id="contact-h">See Taster in action.</h2>
@@ -167,11 +219,14 @@
   </section>
 </main>
 
+<div class="foot-sheet">
+<div class="rug-end" aria-hidden="true"></div>
 <div class="wrap">
   <footer class="site">
     <div><p>Taster © 2026</p><p>Dost Seferoğlu and Selim Işık Yılmaz</p></div>
     <nav aria-label="Footer"><a href="#different">Why Taster</a><a href="#chain">The whole chain</a><a href="evidence.html">Evidence</a></nav>
   </footer>
+</div>
 </div>
 </body>
 </html>
