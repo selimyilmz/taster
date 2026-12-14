@@ -155,7 +155,7 @@ document.querySelectorAll(".reveal, #matrix").forEach(el => seen.observe(el));
 // Panels rise into place as they arrive.
 const pin = $("pin"), track = $("track"), panels = [...document.querySelectorAll(".panel")];
 const marks = [...document.querySelectorAll(".track-steps i")];
-const wide = matchMedia("(min-width: 861px)");
+const wide = matchMedia("(min-width: 861px)"), narrow = matchMedia("(max-width: 860px)");
 let span = 0, pinned = false;
 const slide = () => {
   if (pinned) {
@@ -176,6 +176,20 @@ const slide = () => {
 const stick = () => panels.forEach((p, i) => {
   if (i < panels.length - 1) p.style.setProperty("--stick", Math.min(0, innerHeight - p.offsetHeight) + "px");
 });
+// On touch phones the chain is a sideways swipe; the four marks follow the card in view, and the row
+// takes keyboard focus so arrow keys can move it. Stacked stages (a narrow window with a mouse, or a wide
+// screen with reduced motion) light no mark, as before.
+const lane = track && track.querySelector(".lane");
+const follow = () => {
+  if (!lane) return;
+  if (pinned) { lane.removeAttribute("tabindex"); lane.removeAttribute("aria-label"); return; }
+  const max = narrow.matches ? lane.scrollWidth - lane.clientWidth : 0;
+  const k = max > 1 ? Math.round(lane.scrollLeft / max * (marks.length - 1)) : -1;
+  marks.forEach((s, i) => s.classList.toggle("on", i === k));
+  if (max > 1) { if (lane.tabIndex !== 0) { lane.tabIndex = 0; lane.setAttribute("aria-label", "The four stages, side by side"); } }
+  else if (lane.hasAttribute("tabindex")) { lane.removeAttribute("tabindex"); lane.removeAttribute("aria-label"); }
+};
+if (lane) lane.addEventListener("scroll", follow, { passive: true });
 const fit = () => {
   if (pin && track) {
     pinned = wide.matches && !reduce;
@@ -183,6 +197,7 @@ const fit = () => {
     track.style.transform = "";
     span = pinned ? Math.max(0, track.scrollWidth - innerWidth) : 0;
     pin.style.height = pinned ? (innerHeight + span) + "px" : "";
+    follow();
   }
   stick();
   slide();
@@ -209,12 +224,20 @@ if (cue) {
 // the slide completes in the direction of the scroll. Scrolling inside a card (the miniature scene,
 // the chain) is left alone; only the hand-over between cards snaps.
 const starts = () => { let y = 0; return panels.map(p => { const s = y; y += p.offsetHeight; return s; }); };
-let lastY = scrollY, dir = 1, snapping = false, idle;
+let lastY = scrollY, dir = 1, snapping = false, idle, sideways = false;
 const snap = () => {
   if (snapping) return;
+  // on a phone, typing in the seal demo opens the keyboard and the browser scrolls the field into view: no snap
+  // while that keyboard is up (it takes a large part of the visual viewport)
+  if (narrow.matches && document.activeElement && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)
+      && window.visualViewport && visualViewport.height < innerHeight * .8) return;
+  // a sideways swipe on the chain row may drift the page a pixel or two: that is not a hand-over
+  if (narrow.matches && sideways) return;
   const y = scrollY, vh = innerHeight, S = starts();
   for (let i = 1; i < S.length; i++) {
-    const a = S[i] - vh, b = S[i];
+    // A card can be shorter than the screen on a phone once its toolbar slides away; then the hand-over
+    // starts where that card starts. On wide screens every card is at least one screen, so this changes nothing.
+    const a = Math.max(S[i - 1], S[i] - vh), b = S[i];
     if (y > a + 2 && y < b - 2) {
       snapping = true;
       scrollTo({ top: dir > 0 ? b : a, behavior: reduce ? "auto" : "smooth" });
@@ -231,11 +254,19 @@ addEventListener("scroll", () => {
 }, { passive: true });
 if ("onscrollend" in window) addEventListener("scrollend", snap);
 // the direction the reader means: the wheel, a swipe or a key says it even before the page moves
-addEventListener("wheel", e => { if (e.deltaY) dir = Math.sign(e.deltaY); }, { passive: true });
-let touchY = 0;
-addEventListener("touchstart", e => { touchY = e.touches[0].clientY; }, { passive: true });
-addEventListener("touchmove", e => { const d = touchY - e.touches[0].clientY; if (Math.abs(d) > 4) dir = Math.sign(d); }, { passive: true });
+addEventListener("wheel", e => { sideways = false; if (e.deltaY) dir = Math.sign(e.deltaY); }, { passive: true });
+let touchY = 0, touchX = 0;
+addEventListener("touchstart", e => { touchY = e.touches[0].clientY; touchX = e.touches[0].clientX; sideways = false; }, { passive: true });
+addEventListener("touchmove", e => {
+  const d = touchY - e.touches[0].clientY;
+  // the gesture's overall direction so far decides; a swipe that turns vertical lets the snap work again
+  sideways = narrow.matches && !!lane && lane.contains(e.target) && lane.scrollWidth > lane.clientWidth + 1
+    && Math.abs(touchX - e.touches[0].clientX) > Math.abs(d);
+  if (sideways) return;
+  if (Math.abs(d) > 4) dir = Math.sign(d);
+}, { passive: true });
 addEventListener("keydown", e => {
+  sideways = false;
   if (["ArrowDown", "PageDown", " ", "End"].includes(e.key)) dir = e.shiftKey && e.key === " " ? -1 : 1;
   if (["ArrowUp", "PageUp", "Home"].includes(e.key)) dir = -1;
 });

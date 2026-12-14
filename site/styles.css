@@ -920,3 +920,60 @@
   @media (prefers-reduced-motion: reduce) { .intro-sheet .cue svg { animation: none; } }
   /* arrow only: a 44px tap target, no words */
   .intro-sheet .cue { width: 44px; height: 44px; padding: 0; justify-content: center; gap: 0; border-radius: 50%; }
+
+/* Phones: every card is one screen. Sizes follow the small viewport height (svh: the screen with the
+   browser's toolbar showing), so they never jump while the toolbar slides in and out. The chain becomes a
+   sideways swipe on touch screens. Nothing here reaches 861px and wider. */
+@media (max-width: 860px) {
+  .panel, .panel.byte, .panel.closing { min-height: 100vh; min-height: 100svh; }
+  .panel.story .stage { height: 100vh; height: 100svh; }
+  .panel, .panel.byte, .panel.closing { padding: 56px 0 44px 0; padding: clamp(30px, calc(-51.6px + 12.75svh), 56px) 0 clamp(26px, calc(-30.5px + 8.82svh), 44px) 0; }
+  .panel.story { padding: 0; }
+  .panel.chain2 { padding: 52px 0 40px 0; padding: clamp(36px, calc(-14.2px + 7.84svh), 52px) 0 clamp(28px, calc(-9.6px + 5.88svh), 40px) 0; display: flex; flex-direction: column; justify-content: center; }
+  section.eats.panel { padding: 44px 0 44px 0; padding: clamp(32px, calc(-5.6px + 5.88svh), 44px) 0 clamp(32px, calc(-5.6px + 5.88svh), 44px) 0; }
+  .pin.flat { padding: 0; }
+  .pin.flat .pin-stick { gap: 14px; }
+  .pin.flat .lane-intro .head2, .verdicts .head2 { font-size: 30px; font-size: clamp(26px, calc(13.5px + 1.96svh), 30px); margin-bottom: 12px; }
+  .pin.flat .lane-intro .sub, .verdicts .sub { font-size: 15px; font-size: clamp(14px, calc(10.9px + 0.49svh), 15px); line-height: 1.55; }
+  .verdicts .sub { margin-bottom: 18px; margin-bottom: clamp(12px, calc(-6.8px + 2.94svh), 18px); }
+  .vcards { gap: 10px; margin-top: 0; }
+  .vcard { padding: 14px 18px 16px 18px; padding: clamp(9px, calc(-6.7px + 2.45svh), 14px) clamp(14px, calc(1.5px + 1.96svh), 18px) clamp(10px, calc(-8.8px + 2.94svh), 16px) clamp(14px, calc(1.5px + 1.96svh), 18px); border-radius: 12px; }
+  .vcard { gap: 6px; gap: clamp(3px, calc(-6.4px + 1.47svh), 6px); }
+  .vcard .say { font-size: 24px; font-size: clamp(21px, calc(11.6px + 1.47svh), 24px); }
+  .vcard p { font-size: 13.5px; font-size: clamp(13px, calc(11.4px + 0.25svh), 13.5px); line-height: 1.5; }
+  .verdicts .fine { margin-top: 14px; font-size: 12px; line-height: 1.5; }
+
+  .panel.byte { padding: 44px 0 40px 0; padding: clamp(24px, calc(-38.7px + 9.80svh), 44px) 0 clamp(34px, calc(15.2px + 2.94svh), 40px) 0; }
+  .panel.byte .eyebrow { margin-bottom: 16px; margin-bottom: clamp(8px, calc(-17.1px + 3.92svh), 16px); }
+  .panel.byte h2 { font-size: 31px; font-size: clamp(25px, calc(6.2px + 2.94svh), 31px); }
+  .panel.byte h2 { margin-bottom: 12px; margin-bottom: clamp(8px, calc(-4.5px + 1.96svh), 12px); }
+  .byte .lede { font-size: 14.5px; font-size: clamp(13px, calc(8.3px + 0.74svh), 14.5px); line-height: 1.5; }
+  .byte .lede { margin-bottom: 16px; margin-bottom: clamp(10px, calc(-8.8px + 2.94svh), 16px); }
+  .seals.one .seal-card.yours { padding: 18px; padding: clamp(14px, calc(1.5px + 1.96svh), 18px); }
+  .seals.one .seal-card.yours { gap: 10px; gap: clamp(6px, calc(-6.5px + 1.96svh), 10px); }
+  .seals.one .seal-card.yours .weave-wrap { width: 186px; width: clamp(108px, calc(-136.7px + 38.24svh), 186px); max-width: 100%; margin: 0 auto 10px; }
+  .seals.one .stamp { width: 44px; width: clamp(36px, calc(10.9px + 3.92svh), 44px); }
+  .seals.one .stamp { height: 44px; height: clamp(36px, calc(10.9px + 3.92svh), 44px); font-size: 18px; bottom: -12px; }
+  .seals.one textarea { padding: 10px 12px; padding: clamp(6px, calc(-6.5px + 1.96svh), 10px) clamp(10px, calc(3.7px + 0.98svh), 12px); }
+  .try-foot .drop { font-size: 13px; font-size: clamp(12.5px, calc(10.9px + 0.25svh), 13px); min-height: 0; }
+  .try-foot .drop { padding: 8px 12px; padding: clamp(6px, calc(-0.3px + 0.98svh), 8px) clamp(10px, calc(3.7px + 0.98svh), 12px); }
+  .seals.one #try-reset { padding: 8px 14px; padding: clamp(6px, calc(-0.3px + 0.98svh), 8px) clamp(8px, calc(-10.8px + 2.94svh), 14px); font-size: 13.5px; font-size: clamp(12px, calc(7.3px + 0.74svh), 13.5px); }
+  .seals.one .seal-card.yours > p { font-size: 11.5px; line-height: 1.5; margin: 0; }
+}
+/* Touch screens up to tablet width: the chain's four stages become a sideways swipe, one screen tall.
+   A narrow window with a mouse keeps the stacked stages, since a wheel cannot move a sideways row. */
+@media (max-width: 860px) and (hover: none) and (pointer: coarse) {
+  .pin.flat .rail { display: block; padding: 0; }
+  .pin.flat .lane-intro { padding: 0 20px; margin-bottom: 20px; }
+  .pin.flat .rail .lane { flex-direction: row; gap: 12px; padding: 0 20px; overflow-x: auto; overflow-y: hidden;
+    overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pin.flat .lane::-webkit-scrollbar { display: none; }
+  .pin.flat .rail .lane:focus-visible { outline: 2px solid var(--lemon); outline-offset: 4px; border-radius: 4px; }
+  .pin.flat .sc { padding: 24px 20px 40px 20px; padding: clamp(20px, calc(7.5px + 1.96svh), 24px) clamp(18px, calc(11.7px + 0.98svh), 20px) 40px clamp(18px, calc(11.7px + 0.98svh), 20px); flex: 0 0 calc(100% - 20px); scroll-snap-align: start; gap: 0; }
+  .pin.flat .sc h3 { font-size: 26px; font-size: clamp(23px, calc(13.6px + 1.47svh), 26px); margin: 10px 0; }
+  .pin.flat .sc p { font-size: 14.5px; font-size: clamp(13.5px, calc(10.4px + 0.49svh), 14.5px); line-height: 1.55; margin-bottom: 14px; }
+  .pin.flat .sc-who li { padding: 7px 0; font-size: 13px; }
+  .pin.flat .sc-ui { display: none; }
+  .pin.flat .sc::before { -webkit-mask-image: linear-gradient(180deg, transparent 86%, #000 100%); mask-image: linear-gradient(180deg, transparent 86%, #000 100%); }
+  .pin.flat .track-steps { margin-top: 4px; }
+}
