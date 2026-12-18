@@ -650,7 +650,7 @@
   .panel.ivory { background: #ECE3D1; color: #1D1814; }
   .panel.ivory .kilim { filter: drop-shadow(0 6px 8px rgba(60,40,20,.25)); }
   .panel.ivory .eyebrow { color: #8A2E24; }
-  .panel.ivory .sub, .panel.ivory .head2 span { color: #5A5147; }
+  .panel.ivory .sub { color: #5A5147; }
   .panel.ivory .vcard { background: #F7F2E8; border-color: #D9CDB6; }
   .panel.ivory .vcard .who { color: #6B6156; }
   .panel.ivory .vcard p { color: #5A5147; }
@@ -669,7 +669,7 @@
   .panel.indigo .stamp, .panel.indigo .stamp.untasted, .panel.indigo .stamp.sample { --bg: #161D35; }
 
   .panel.madder { background: #5B201C; }
-  .panel.madder::before { opacity: .55; -webkit-mask-image: none; mask-image: none; }
+  .panel.madder::before { opacity: .55; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%); }
   .panel.madder .sub, .panel.madder .mail { color: #E6CFC6; }
 
   /* the chain: four stage cards that slide sideways while the page scrolls */
@@ -977,3 +977,21 @@
   .pin.flat .sc::before { -webkit-mask-image: linear-gradient(180deg, transparent 86%, #000 100%); mask-image: linear-gradient(180deg, transparent 86%, #000 100%); }
   .pin.flat .track-steps { margin-top: 4px; }
 }
+
+/* ---- Brand wordmark & polish pass (18 Dec 2026) ---- */
+.brand-mark { display: block; height: 28px; width: auto; }
+@media (max-width: 600px) { .brand-mark { height: 24px; } }
+
+/* Prevent right-edge clipping in #chain stage cards around 861-1180px viewports */
+.sc { padding: clamp(32px, 4.2vw, 56px) clamp(28px, 4.5vw, 60px); gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); }
+.sc-text, .sc-ui, .mini, .mini .r > * { min-width: 0; }
+.mini { font-size: clamp(12px, 1.15vw, 14px); }
+.mini-bar span, .mini .r b { overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .sc { grid-template-columns: 1fr; padding: 32px 24px; gap: 28px; }
+  .mini { font-size: 12.5px; }
+}
+
+/* Seamless closing-to-footer handoff under the woven fringe */
+.foot-sheet { margin-top: -1px; position: relative; z-index: 1; }
